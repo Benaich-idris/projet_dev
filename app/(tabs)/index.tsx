@@ -21,6 +21,9 @@ export default function HomeScreen() {
 
   useEffect(() => {
     loadNews();
+    // Auto-refresh every 60 seconds
+    const interval = setInterval(loadNews, 60000);
+    return () => clearInterval(interval);
   }, []);
 
   const onRefresh = async () => {

@@ -20,6 +20,9 @@ export default function MarketScreen() {
 
     useEffect(() => {
         loadMarket();
+        // Auto-refresh every 60 seconds
+        const interval = setInterval(loadMarket, 60000);
+        return () => clearInterval(interval);
     }, []);
 
     const onRefresh = async () => {
